@@ -1,0 +1,32 @@
+pipeline {
+
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git branch: 'main',
+                url: 'https://github.com/username/multi-env-kubernetes-cluster-management.git'
+            }
+        }
+
+        stage('Kubernetes Validation') {
+            steps {
+                sh 'kubectl apply --dry-run=client -f manifests/'
+            }
+        }
+
+        stage('Helm Validation') {
+            steps {
+                sh 'helm lint ./helm/healthcare-app'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                sh 'kubectl apply -f manifests/'
+            }
+        }
+    }
+}

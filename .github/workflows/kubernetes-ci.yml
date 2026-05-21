@@ -1,0 +1,23 @@
+name: Kubernetes CI
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+
+  kubernetes-validation:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+
+    - name: Kubernetes Manifest Validation
+      run: kubectl apply --dry-run=client -f manifests/
+
+    - name: Helm Chart Validation
+      run: helm lint ./helm/healthcare-app
